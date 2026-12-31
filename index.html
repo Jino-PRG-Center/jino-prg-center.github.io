@@ -2,58 +2,202 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Jino PRG Center — 목회 현장을 위한 프로그램 시리즈</title>
-<meta name="description" content="Jino PRG Center · 목회 현장과 개인을 위한 프로그램 시리즈 / Program Series for Ministry">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Jino PRG Center</title>
+<meta name="description" content="목회 현장에서 직접 설계하는 프로그램 시리즈, Jino PRG Center의 개발자 홈입니다.">
+<meta name="theme-color" content="#101A2C">
 <link rel="icon" href="assets/jino-symbol-dark.svg" type="image/svg+xml">
+<link rel="icon" href="assets/jino-symbol-dark-128.png" type="image/png">
+<link rel="preload" href="assets/fonts/jino-home-kr.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  :root { --bg:#161618; --panel:#1E1F22; --line:#3A3D44; --navy:#101A2C; --text:#ECECEC; --dim:#9A9DA5; --lime:#9CFA4E; }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body { background:var(--bg); color:var(--text); font:15px/1.6 'Pretendard','Malgun Gothic','Noto Sans KR',system-ui,sans-serif; }
-  header { background:var(--navy); padding:56px 24px 48px; }
-  .wrap { max-width:960px; margin:0 auto; }
-  header img { height:40px; }
-  h1 { font-size:30px; font-weight:700; margin:22px 0 6px; }
-  .sub { color:var(--dim); }
-  .note { margin-top:18px; display:inline-flex; gap:8px; align-items:center; border:1px solid var(--line); border-radius:12px; padding:4px 12px; font-size:13px; color:var(--dim); }
-  .note i { width:8px; height:8px; border-radius:2px; background:var(--lime); display:inline-block; }
-  main { padding:36px 24px 56px; }
-  h2 { font-size:18px; margin-bottom:14px; }
-  ul { list-style:none; display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:12px; }
-  .card { display:flex; gap:12px; align-items:flex-start; background:var(--panel); border:1px solid #2E3036; border-radius:12px; padding:14px; }
-  .card b { display:block; font-size:15px; }
-  .card .ko { color:var(--dim); font-size:13px; }
-  .card p { color:var(--dim); font-size:13px; margin-top:4px; }
-  footer { border-top:1px solid #2E3036; padding:20px 24px; color:var(--dim); font-size:12px; }
-  footer .wrap { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; letter-spacing:.02em; }
-  a { color:var(--lime); text-decoration:none; }
+@font-face{font-family:"Jino Home KR";src:url(assets/fonts/jino-home-kr.woff2) format("woff2");font-weight:45 920;font-display:swap}
+:root{color-scheme:dark;--bg:#161618;--panel:#1E1F22;--raised:#26272B;--line:#2E3036;--strong:#3A3D44;--control:#6E727B;--navy:#101A2C;--text:#ECECEC;--second:#C9CBD1;--dim:#A9ABB2;--lime:#9CFA4E;--w:1120px;--pad:clamp(20px,5vw,48px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.7 "Jino Home KR",Pretendard,"Malgun Gothic","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul{margin:0;padding:0}ul{list-style:none}img{display:block;max-width:100%}a{color:inherit}
+:focus-visible{outline:2px solid #ECECEC;outline-offset:3px;border-radius:8px}
+.w{max-width:calc(var(--w) + var(--pad)*2);margin:0 auto;padding-inline:var(--pad)}
+h2{font-size:clamp(28px,3.6vw,42px);line-height:1.25;font-weight:700;letter-spacing:-.025em;text-wrap:balance}
+
+.hero{background:var(--navy);overflow:hidden}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:24px}
+.bar img{height:40px;width:auto}
+.bar nav{display:flex;gap:8px}
+.bar nav a{padding:10px 12px;font-size:15px;color:var(--second);text-decoration:none;border-radius:8px}
+.bar nav a:hover{color:var(--text);background:rgba(255,255,255,.06)}
+.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:center;min-height:720px}
+.hg>div:first-child{position:relative;z-index:1}
+.hero h1{font-size:clamp(38px,4.6vw,60px);line-height:1.16;font-weight:700;letter-spacing:-.035em;text-wrap:balance}
+.hero .lead{margin-top:24px;color:var(--second);font-size:18px}
+.btn{display:inline-flex;align-items:center;min-height:48px;margin-top:36px;padding:0 24px;border-radius:8px;background:#ECECEC;color:#161618;font-weight:600;font-size:16px;text-decoration:none}
+.btn:hover{background:#fff}.btn:active{transform:translateY(1px)}
+
+.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border:1px solid var(--strong);border-radius:99px;background:var(--panel);color:var(--second);font-size:15px;line-height:1.5;font-weight:600}
+.pill i{width:9px;height:9px;border-radius:2px;background:var(--lime)}
+.hero h1{margin-top:24px}.hero h1 .dot{display:inline-block;width:.17em;height:.17em;margin-left:.07em;border-radius:.035em;background:var(--lime)}
+.lead b{color:var(--text);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}.cta .btn{margin:0}
+.btn2{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border:1px solid var(--control);border-radius:8px;font-weight:600;font-size:16px;text-decoration:none}.btn2:hover{background:rgba(255,255,255,.06)}
+.desk{--k:1;position:relative;height:calc(760px*var(--k));perspective:calc(1900px*var(--k))}
+.me{position:absolute;left:50%;top:0;width:calc(500px*var(--k));max-width:none;height:auto;transform:translateX(-50%)}
+.veil{position:absolute;left:-20%;right:-20%;top:calc(330px*var(--k));height:calc(175px*var(--k));background:linear-gradient(rgba(16,26,44,0),#101A2C 88%)}
+.plane{position:absolute;left:50%;top:calc(500px*var(--k));width:calc(600px*var(--k));display:grid;grid-template-columns:repeat(5,1fr);gap:calc(16px*var(--k));transform:translate(-50%,-50%) rotateX(56deg) rotateZ(-34deg);transform-style:preserve-3d}
+.key{display:block;border-radius:22%;transition:transform .12s ease-out,box-shadow .12s ease-out;box-shadow:-1px 1px 0 #34363c,-2px 2px 0 #303238,-3px 3px 0 #2c2e34,-4px 4px 0 #292b30,-5px 5px 0 #26282d,-6px 6px 0 #232529,-7px 7px 0 #202226,-8px 8px 0 #1d1f23,-9px 9px 0 #1a1c20,-10px 10px 0 #17191d,-26px 30px 34px rgba(3,7,15,.6)}
+.key img{width:100%;height:auto;border-radius:22%}
+.key .soon{display:block;aspect-ratio:1;border-radius:22%;background:#1E1F22;border:1px solid #34363C;padding:20%}.key .soon::before{content:"";display:block;height:100%;border:2px dashed #6E727B;border-radius:22%}
+.key:hover,.key:focus-visible{transform:translate(-6px,6px);box-shadow:-1px 1px 0 #34363c,-2px 2px 0 #2c2e34,-3px 3px 0 #232529,-4px 4px 0 #17191d,-12px 14px 18px rgba(3,7,15,.6)}
+.key:focus-visible{border-radius:22%}
+
+.now{padding-block:128px 0}
+.now .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:end}
+.now .top p{color:var(--second)}
+.shot{margin-top:48px;border:1px solid var(--strong);border-radius:12px;overflow:hidden;background:var(--panel)}
+.shot>img{width:100%;height:auto}
+.cap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;padding:24px;border-top:1px solid var(--strong)}
+.cap h3{font-size:22px;line-height:1.35;font-weight:700}
+.cap p{color:var(--second);font-size:16px}.cap small{display:block;color:var(--dim);font-size:14px}
+.beta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:32px}
+.beta li{display:flex;gap:16px;align-items:center}.beta b{display:block;font-weight:600;line-height:1.4}.beta span{color:var(--dim);font-size:15px;line-height:1.4}
+
+.line{padding-block:128px 0}
+.line>.w>p{margin-top:16px;color:var(--second);max-width:38em}
+.group{display:grid;grid-template-columns:260px minmax(0,1fr);gap:0 48px;padding-top:32px;margin-top:40px;border-top:1px solid var(--strong)}
+.group h3{font-size:26px;line-height:1.3;font-weight:700;letter-spacing:-.02em}
+.gh p{margin-top:6px;color:var(--dim);font-size:16px}
+.group li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:20px;padding:20px 16px;margin-inline:-16px;border-radius:12px}
+.group li+li{margin-top:4px}
+.group li:target{background:var(--raised)}
+.group li:first-child{margin-top:-20px}
+.group h4{font-size:19px;line-height:1.4;font-weight:600}
+.ko{color:var(--second);font-size:15px;line-height:1.5}.de{margin-top:6px;color:var(--dim);font-size:16px;line-height:1.6}
+.noicon{width:64px;height:64px;border:1px dashed var(--control);border-radius:22%}
+.meta{display:flex;align-items:center;gap:8px;height:27px}
+.st{padding:5px 9px;border:1px solid var(--strong);border-radius:6px;font-size:13px;line-height:1;color:var(--dim);white-space:nowrap}
+.st.on{border-color:var(--control);color:var(--text)}
+.no{width:22px;text-align:right;color:var(--dim);font-size:14px;font-feature-settings:"tnum"}
+.key-note{margin-top:40px;padding-top:24px;border-top:1px solid var(--strong);color:var(--dim);font-size:15px}
+.key-note b{color:var(--second);font-weight:600}
+
+.get{padding-top:128px}.get .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 64px}
+.get p{margin-top:20px;color:var(--second);max-width:30em}
+.get ol{margin:0;padding:0;list-style:none;counter-reset:n}
+.get li{counter-increment:n;display:grid;grid-template-columns:36px 1fr;column-gap:16px;padding-block:20px;border-top:1px solid var(--strong)}.get li:last-child{border-bottom:1px solid var(--strong)}
+.get li::before{content:counter(n);grid-row:span 2;display:grid;place-items:center;width:32px;height:32px;border-radius:22%;background:var(--raised);font-weight:600;font-size:15px}
+.get li b{font-weight:600}.get li span{color:var(--dim);font-size:16px}
+.pro{padding-block:128px}
+.pro dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px;margin:48px 0 0}
+.pro dt{font-size:21px;font-weight:700;line-height:1.4}.pro dd{margin:8px 0 0;color:var(--second);max-width:32em}
+
+.who{background:var(--navy)}
+.who .w{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1fr);gap:72px;align-items:center;padding-block:96px}
+.who img{width:100%;max-width:380px;height:auto;justify-self:center;border-radius:50%}
+.who p{margin-top:24px;color:var(--second);max-width:30em}.who b{color:var(--text);font-weight:600}
+.who blockquote{margin:28px 0 0;font-size:21px;line-height:1.6;font-weight:600;max-width:24em}
+
+footer .w{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center;padding-block:32px;color:var(--dim);font-size:14px}
+footer a{color:var(--second);text-underline-offset:4px}
+
+@media (max-width:1200px){.desk{--k:.86}}
+@media (max-width:1000px){.hg{grid-template-columns:1fr;min-height:0;padding-top:40px}.desk{margin-top:32px}.group{grid-template-columns:1fr;gap:24px}.group li:first-child{margin-top:0}}
+@media (max-width:700px){body{font-size:16px}.bar img{height:34px}.bar nav a{padding:10px 6px;font-size:14px}.bar nav{gap:2px}.hero .lead{font-size:17px}.lead br{display:none}.desk{--k:.58;margin-inline:calc(var(--pad)*-1)}
+.now{padding-top:80px}.now .top,.beta,.pro dl,.who .w,.get .w{grid-template-columns:1fr}.line{padding-top:96px}.pro{padding-block:96px}.shot>img{width:170%;max-width:none}.cap{padding:20px}
+.group li{grid-template-columns:52px minmax(0,1fr);gap:4px 16px}.group li>img,.noicon{width:52px;height:52px}.meta{grid-column:2;margin-top:8px}.no{margin-left:auto}
+.get{padding-top:96px}.who .w{gap:40px;padding-block:72px}.who img{max-width:260px;justify-self:start}}
+@media (max-width:420px){.bar nav a.opt{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
-<body>
-<header><div class="wrap">
-  <img src="assets/jino-prg-center-horizontal-dark.svg" alt="Jino PRG Center">
-  <h1>목회 현장을 위한 프로그램 시리즈</h1>
-  <p class="sub">Jino PRG Center · Program Series for Ministry</p>
-  <p class="note"><i></i>새 개발자 홈을 준비하고 있습니다</p>
-</div></header>
-<main><div class="wrap">
-  <h2>라인업</h2>
-  <ul>
-    <li class="card"><img src="assets/icons/jino-01-prg-center-128.png" width="48" height="48" alt=""><div><b>Jino PRG Center</b><span class="ko">개발자 홈</span><p>소개·받기·판 기록</p></div></li>
-    <li class="card"><img src="assets/icons/jino-02-jinoprime-128.png" width="48" height="48" alt=""><div><b>JinoPrime</b><span class="ko">지노프라임</span><p>AI 관제형 종합 비서 시스템</p></div></li>
-    <li class="card"><img src="assets/icons/jino-03-bibliotheca-128.png" width="48" height="48" alt=""><div><b>Jino Bibliotheca</b><span class="ko">나만의 서재</span><p>책을 PDF로 모아 색인·검색</p></div></li>
-    <li class="card"><img src="assets/icons/jino-04-photodesk-128.png" width="48" height="48" alt=""><div><b>Jino PhotoDesk</b><span class="ko">사진 정리</span><p>사진 정제·보기·일괄변환·꾸미기</p></div></li>
-    <li class="card"><img src="assets/icons/jino-05-photolab-128.png" width="48" height="48" alt=""><div><b>Jino PhotoLab</b><span class="ko">사진 후보정</span><p>한 장을 깊이 다듬는 후보정</p></div></li>
-    <li class="card"><img src="assets/icons/jino-06-shorts-studio-128.png" width="48" height="48" alt=""><div><b>Jino Shorts Studio</b><span class="ko">설교 쇼츠</span><p>설교 영상에서 세로 쇼츠</p></div></li>
-    <li class="card"><img src="assets/icons/jino-07-smartaccounting-128.png" width="48" height="48" alt=""><div><b>Jino SmartAccounting</b><span class="ko">스마트 회계</span><p>교회·기관 부서별 재정</p></div></li>
-    <li class="card"><img src="assets/icons/jino-08-lifetrack-128.png" width="48" height="48" alt=""><div><b>Jino LifeTrack</b><span class="ko">생활 회계</span><p>사진·영상을 붙여 브이로그처럼 쓰는 일기형 개인 가계부</p></div></li>
-    <li class="card"><img src="assets/icons/jino-09-smartcapture-128.png" width="48" height="48" alt=""><div><b>Jino SmartCapture</b><span class="ko">스마트 캡처</span><p>모든 방식의 화면 캡처와 화면 녹화(2.0부터), 보관, AI용 복사, 글자 추출</p></div></li>
-    <li class="card"><img src="assets/icons/jino-10-han-pdf-studio-128.png" width="48" height="48" alt=""><div><b>Jino Han-PDF Studio</b><span class="ko">한글 PDF</span><p>HWP를 PDF·MD로, PDF 편집</p></div></li>
-    <li class="card"><img src="assets/icons/jino-11-worship-flowlab-128.png" width="48" height="48" alt=""><div><b>Jino Worship FlowLab</b><span class="ko">찬양 콘티</span><p>악보 정리, 찬양 선곡, 콘티·인도 설계</p></div></li>
-    <li class="card"><img src="assets/icons/jino-12-media-studio-128.png" width="48" height="48" alt=""><div><b>Jino Media Studio</b><span class="ko">미디어 전사·번역</span><p>영어 영상·음성 전사·번역</p></div></li>
-  </ul>
-</div></main>
-<footer><div class="wrap"><span>© 2026 김진오 · Jino PRG Center</span><span>JINO PRG CENTER</span></div></footer>
+<body id="top">
+<header class="hero">
+  <div class="w">
+    <div class="bar"><img src="assets/jino-prg-center-horizontal-dark.svg" alt="Jino PRG Center"><nav aria-label="홈 안에서 이동"><a href="#lineup">프로그램</a><a href="#promise" class="opt">약속</a><a href="#maker" class="opt">만든 사람</a><a href="#get">받는 방법</a></nav></div>
+    <div class="hg">
+      <div class="say">
+        <p class="pill"><i></i>Jino Series · 프로그램 열세 가지</p>
+        <h1>목회 현장을 위한<br>탁월한 프로그램들<i class="dot"></i></h1>
+        <p class="lead">목회 현장에 꼭 필요한 작업들. <br>생각할 수 없었던 성능과 효율을 보여 주는 <br><b>‘목회 현장 전용’</b> 유익한 프로그램들이 계속 만들어집니다.</p>
+        <p class="cta"><a class="btn" href="#lineup">전체 프로그램 보기</a><a class="btn2" href="#get">받는 방법</a></p>
+      </div>
+      <div class="desk"><img class="me" src="assets/home/jino-character-hero-900.webp" width="900" height="893" alt="프로그램을 소개하는 김진오 목사 캐릭터"><span class="veil"></span><div class="plane">
+        <a class="key k14" href="#bibliotheca" title="Jino Bibliotheca · 디지털 도서관 소개로 가기" aria-label="Jino Bibliotheca · 디지털 도서관 소개로 가기"><img src="assets/icons/jino-14-bibliotheca-256.webp" width="256" height="256" alt=""></a>
+        <a class="key k12" href="#worship-flowlab" title="Jino Worship FlowLab · 찬양콘티제작소 소개로 가기" aria-label="Jino Worship FlowLab · 찬양콘티제작소 소개로 가기"><img src="assets/icons/jino-12-worship-flowlab-256.webp" width="256" height="256" alt=""></a>
+        <a class="key k05" href="#photodesk" title="Jino PhotoDesk · 포토뷰어&amp;꾸미기 소개로 가기" aria-label="Jino PhotoDesk · 포토뷰어&amp;꾸미기 소개로 가기"><img src="assets/icons/jino-05-photodesk-256.webp" width="256" height="256" alt=""></a>
+        <a class="key k07" href="#shorts-studio" title="Jino Shorts Studio · 쇼츠제작툴 소개로 가기" aria-label="Jino Shorts Studio · 쇼츠제작툴 소개로 가기"><img src="assets/icons/jino-07-shorts-studio-256.webp" width="256" height="256" alt=""></a><span></span>
+        <a class="key k02" href="#jinokezra" title="JinoKezra · Kerygma+Ezra 설교관제툴 소개로 가기" aria-label="JinoKezra · Kerygma+Ezra 설교관제툴 소개로 가기"><img src="assets/icons/jino-02-jinokezra-256.webp" width="256" height="256" alt=""></a>
+        <a class="key k03" href="#jinoprime" title="JinoPrime · Ai Agent Ai관제툴 소개로 가기" aria-label="JinoPrime · Ai Agent Ai관제툴 소개로 가기"><img src="assets/icons/jino-03-jinoprime-256.webp" width="256" height="256" alt=""></a>
+        <a class="key k13" href="#media-studio" title="Jino Media Studio · 음성.영상 TEXT추출툴 소개로 가기" aria-label="Jino Media Studio · 음성.영상 TEXT추출툴 소개로 가기"><img src="assets/icons/jino-13-media-studio-256.webp" width="256" height="256" alt=""></a>
+        <a class="key k06" href="#photolab" title="Jino PhotoLab · 사진편집툴 소개로 가기" aria-label="Jino PhotoLab · 사진편집툴 소개로 가기"><img src="assets/icons/jino-06-photolab-256.webp" width="256" height="256" alt=""></a>
+        <a class="key k11" href="#han-pdf-studio" title="Jino Han-PDF Studio · HWPX&amp;PDF 변환.편집툴 소개로 가기" aria-label="Jino Han-PDF Studio · HWPX&amp;PDF 변환.편집툴 소개로 가기"><img src="assets/icons/jino-11-han-pdf-studio-256.webp" width="256" height="256" alt=""></a>
+        <a class="key k01" href="#top" title="Jino PRG Center · GitHub 개발자홈" aria-label="Jino PRG Center · GitHub 개발자홈"><img src="assets/icons/jino-01-prg-center-256.webp" width="256" height="256" alt=""></a>
+        <a class="key k08" href="#smartaccounting" title="Jino SmartAccounting · 스마트 통합회계툴 소개로 가기" aria-label="Jino SmartAccounting · 스마트 통합회계툴 소개로 가기"><img src="assets/icons/jino-08-smartaccounting-256.webp" width="256" height="256" alt=""></a>
+        <a class="key k09" href="#lifetrack" title="Jino LifeTrack · 재무&amp;자산 통합가계부 소개로 가기" aria-label="Jino LifeTrack · 재무&amp;자산 통합가계부 소개로 가기"><img src="assets/icons/jino-09-lifetrack-256.webp" width="256" height="256" alt=""></a>
+        <a class="key k04" href="#atlas" title="JinoAtlas · 3D 성서지도 소개로 가기" aria-label="JinoAtlas · 3D 성서지도 소개로 가기"><span class="soon"></span></a>
+        <a class="key k10" href="#smartcapture" title="Jino SmartCapture · 캡쳐&amp;동영상캡쳐툴 소개로 가기" aria-label="Jino SmartCapture · 캡쳐&amp;동영상캡쳐툴 소개로 가기"><img src="assets/icons/jino-10-smartcapture-256.webp" width="256" height="256" alt=""></a>
+      </div></div>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="line" id="lineup"><div class="w">
+    <h2>Jino 시리즈</h2>
+    <p>목회의 일을 따라 다섯 갈래로 묶었습니다. 오른쪽 번호는 제품 번호이고, 01은 이 홈입니다.</p>
+      <section class="group"><div class="gh"><h3>말씀</h3><p>설교를 준비하고 성경을 공부할 때</p></div><ul>
+        <li id="jinokezra"><img src="assets/icons/jino-02-jinokezra-256.webp" width="64" height="64" alt="" loading="lazy"><div class="tx"><h4>JinoKezra</h4><p class="ko">Kerygma+Ezra 설교관제툴</p><p class="de">설교를 준비하는 흐름을 처음부터 끝까지 함께 관리하는 AI 에이전트입니다.</p></div><div class="meta"><span class="st">준비 중</span><span class="no">02</span></div></li>
+        <li id="atlas"><span class="noicon" title="아이콘은 설계할 때 정합니다"></span><div class="tx"><h4>JinoAtlas</h4><p class="ko">3D 성서지도</p><p class="de">성경의 땅을 3D로 보는 지도입니다.</p></div><div class="meta"><span class="st">준비 중</span><span class="no">04</span></div></li>
+        <li id="bibliotheca"><img src="assets/icons/jino-14-bibliotheca-256.webp" width="64" height="64" alt="" loading="lazy"><div class="tx"><h4>Jino Bibliotheca</h4><p class="ko">디지털 도서관</p><p class="de">책을 PDF로 모아 나만의 서재로 색인하고, 찾고, 활용합니다.</p></div><div class="meta"><span class="st on">임상 중</span><span class="no">14</span></div></li>
+      </ul></section>
+      <section class="group"><div class="gh"><h3>예배와 영상</h3><p>찬양을 고르고 설교를 나눌 때</p></div><ul>
+        <li id="worship-flowlab"><img src="assets/icons/jino-12-worship-flowlab-256.webp" width="64" height="64" alt="" loading="lazy"><div class="tx"><h4>Jino Worship FlowLab</h4><p class="ko">찬양콘티제작소</p><p class="de">악보를 정리하고 설교에 맞는 찬양을 골라 콘티와 인도까지 설계합니다.</p></div><div class="meta"><span class="st">준비 중</span><span class="no">12</span></div></li>
+        <li id="shorts-studio"><img src="assets/icons/jino-07-shorts-studio-256.webp" width="64" height="64" alt="" loading="lazy"><div class="tx"><h4>Jino Shorts Studio</h4><p class="ko">쇼츠제작툴</p><p class="de">설교 영상에서 1분 안팎의 세로 쇼츠를 골라 자막과 제목을 얹어 내보냅니다.</p></div><div class="meta"><span class="st on">임상 중</span><span class="no">07</span></div></li>
+        <li id="media-studio"><img src="assets/icons/jino-13-media-studio-256.webp" width="64" height="64" alt="" loading="lazy"><div class="tx"><h4>Jino Media Studio</h4><p class="ko">음성.영상 TEXT추출툴</p><p class="de">영어 영상과 음성을 글로 옮기고 한국어로 번역해 원문과 나란히 확인합니다.</p></div><div class="meta"><span class="st on">임상 중</span><span class="no">13</span></div></li>
+      </ul></section>
+      <section class="group"><div class="gh"><h3>사진과 문서</h3><p>행사 사진과 자료를 정리할 때</p></div><ul>
+        <li id="photodesk"><img src="assets/icons/jino-05-photodesk-256.webp" width="64" height="64" alt="" loading="lazy"><div class="tx"><h4>Jino PhotoDesk</h4><p class="ko">포토뷰어&amp;꾸미기</p><p class="de">많은 사진을 고르고, 보고, 한꺼번에 바꾸고, 꾸밉니다.</p></div><div class="meta"><span class="st on">임상 중</span><span class="no">05</span></div></li>
+        <li id="photolab"><img src="assets/icons/jino-06-photolab-256.webp" width="64" height="64" alt="" loading="lazy"><div class="tx"><h4>Jino PhotoLab</h4><p class="ko">사진편집툴</p><p class="de">사진 한 장을 깊이 다듬습니다.</p></div><div class="meta"><span class="st on">임상 중</span><span class="no">06</span></div></li>
+        <li id="smartcapture"><img src="assets/icons/jino-10-smartcapture-256.webp" width="64" height="64" alt="" loading="lazy"><div class="tx"><h4>Jino SmartCapture</h4><p class="ko">캡쳐&amp;동영상캡쳐툴</p><p class="de">화면을 어떤 방식으로든 담고, 녹화하고, 날짜별로 보관합니다.</p></div><div class="meta"><span class="st on">임상 중</span><span class="no">10</span></div></li>
+        <li id="han-pdf-studio"><img src="assets/icons/jino-11-han-pdf-studio-256.webp" width="64" height="64" alt="" loading="lazy"><div class="tx"><h4>Jino Han-PDF Studio</h4><p class="ko">HWPX&amp;PDF 변환.편집툴</p><p class="de">한글 문서를 PDF와 MD로 바꾸고 PDF를 편집합니다.</p></div><div class="meta"><span class="st">준비 중</span><span class="no">11</span></div></li>
+      </ul></section>
+      <section class="group"><div class="gh"><h3>살림</h3><p>교회와 가정의 재정을 돌볼 때</p></div><ul>
+        <li id="smartaccounting"><img src="assets/icons/jino-08-smartaccounting-256.webp" width="64" height="64" alt="" loading="lazy"><div class="tx"><h4>Jino SmartAccounting</h4><p class="ko">스마트 통합회계툴</p><p class="de">교회와 기관의 부서별 재정 장부를 씁니다.</p></div><div class="meta"><span class="st">개발 중</span><span class="st">비공개</span><span class="no">08</span></div></li>
+        <li id="lifetrack"><img src="assets/icons/jino-09-lifetrack-256.webp" width="64" height="64" alt="" loading="lazy"><div class="tx"><h4>Jino LifeTrack</h4><p class="ko">재무&amp;자산 통합가계부</p><p class="de">개인 재무와 자산, 생활 기록을 하나로 남기는 통합 가계부입니다.</p></div><div class="meta"><span class="st">준비 중</span><span class="no">09</span></div></li>
+      </ul></section>
+      <section class="group"><div class="gh"><h3>관제</h3><p>여러 AI와 함께 일할 때</p></div><ul>
+        <li id="jinoprime"><img src="assets/icons/jino-03-jinoprime-256.webp" width="64" height="64" alt="" loading="lazy"><div class="tx"><h4>JinoPrime</h4><p class="ko">Ai Agent Ai관제툴</p><p class="de">여러 AI에게 맡긴 일을 한 화면에서 관제하는 종합 비서입니다.</p></div><div class="meta"><span class="st on">임상 중</span><span class="st">비공개</span><span class="no">03</span></div></li>
+      </ul></section>
+    <p class="key-note"><b>임상 중</b>은 목회자실에서 실제로 쓰며 고치는 단계, <b>개발 중</b>은 만들고 있는 단계, <b>준비 중</b>은 설계하거나 설계를 앞둔 단계입니다. <b>비공개</b> 프로그램은 소개만 합니다.</p>
+  </div></section>
+  <section class="now"><div class="w">
+    <div class="top"><h2>목회자실에서 먼저 써 봅니다</h2><p>프로그램은 목회자실에서 실제로 쓰며 고친 뒤에 내놓습니다. 지금 일곱 가지가 임상 중입니다.</p></div>
+    <figure class="shot" style="margin-inline:0;margin-bottom:0"><img src="assets/home/smartcapture-library.webp" width="1440" height="860" alt="Jino SmartCapture 보관함 화면. 왼쪽에 캡처와 녹화 방식, 가운데에 고른 캡처, 오른쪽에 날짜별 목록이 있습니다."><figcaption class="cap"><img src="assets/icons/jino-10-smartcapture-256.webp" width="64" height="64" alt="" loading="lazy"><div><h3>Jino SmartCapture</h3><p>화면을 담으면 날짜별 보관함에 쌓이고, 그 자리에서 고치고 복사합니다.</p><small>2.3.4판 화면입니다. 담긴 내용은 시험용 가상 자료입니다.</small></div></figcaption></figure>
+    <ul class="beta">
+        <li><img src="assets/icons/jino-03-jinoprime-256.webp" width="48" height="48" alt="" loading="lazy"><div><b>JinoPrime</b><span>Ai Agent Ai관제툴</span></div></li>
+        <li><img src="assets/icons/jino-05-photodesk-256.webp" width="48" height="48" alt="" loading="lazy"><div><b>Jino PhotoDesk</b><span>포토뷰어&amp;꾸미기</span></div></li>
+        <li><img src="assets/icons/jino-06-photolab-256.webp" width="48" height="48" alt="" loading="lazy"><div><b>Jino PhotoLab</b><span>사진편집툴</span></div></li>
+        <li><img src="assets/icons/jino-07-shorts-studio-256.webp" width="48" height="48" alt="" loading="lazy"><div><b>Jino Shorts Studio</b><span>쇼츠제작툴</span></div></li>
+        <li><img src="assets/icons/jino-13-media-studio-256.webp" width="48" height="48" alt="" loading="lazy"><div><b>Jino Media Studio</b><span>음성.영상 TEXT추출툴</span></div></li>
+        <li><img src="assets/icons/jino-14-bibliotheca-256.webp" width="48" height="48" alt="" loading="lazy"><div><b>Jino Bibliotheca</b><span>디지털 도서관</span></div></li>
+    </ul>
+  </div></section>
+  <section class="get" id="get"><div class="w">
+    <div><h2>둘러보기는 자유롭게, 받기는 준비되는 대로</h2><p>설치 파일은 아직 올리지 않았습니다. 임상을 마친 공개 프로그램부터 이 홈에서 받으실 수 있게 하겠습니다.</p></div>
+    <ol><li><b>프로그램을 고릅니다</b><span>위의 라인업에서 하는 일에 맞춰 고릅니다.</span></li><li><b>설치 파일을 받습니다</b><span>공개된 프로그램에는 받기 단추가 생깁니다.</span></li><li><b>설치하고 씁니다</b><span>새 판 소식은 이 홈에 올립니다.</span></li></ol>
+  </div></section>
+  <section class="pro" id="promise"><div class="w">
+    <h2>Jino 시리즈의 네 가지 약속</h2>
+    <dl>
+      <div><dt>민감한 자료는 밖으로 보내지 않습니다</dt><dd>성도의 사진과 교회 재정 같은 자료는 외부 AI로 보내지 않는 것을 기본으로 합니다.</dd></div>
+      <div><dt>비용은 먼저 알립니다</dt><dd>추가 요금이 들지 않는 방법부터 씁니다. 요금이 드는 AI 연결은 처음에 꺼져 있습니다.</dd></div>
+      <div><dt>마지막 결정은 사람이 합니다</dt><dd>원문과 AI의 제안, 최종 결과를 나누어 보여 드립니다. 확인은 사람의 몫입니다.</dd></div>
+      <div><dt>광고와 추적이 없습니다</dt><dd>이 홈도 프로그램도 외부 광고를 싣지 않고 사용 기록을 모으지 않습니다.</dd></div>
+    </dl>
+  </div></section>
+  <section class="who" id="maker"><div class="w">
+    <img src="assets/home/jino-character-round-640.webp" width="640" height="640" alt="김진오 목사 캐릭터" loading="lazy">
+    <div><h2>현장에서, 직접 설계합니다</h2><p><b>김진오 목사</b>는 매주 강단에 서는 목회자입니다. 현장에서 정말 필요한 도구를 직접 설계합니다. 쓰는 사람의 자리에서 시작해, 쓰는 사람의 말로 완성합니다.</p><blockquote>“목회의 본질에 더 많은 시간을 쓰도록, 반복되는 일은 프로그램이 맡습니다.”</blockquote></div>
+  </div></section>
+</main>
+<footer><div class="w"><span>© 2026 김진오 · Jino PRG Center</span><a href="https://github.com/Jino-PRG-Center">GitHub에서 Jino PRG Center 보기</a></div></footer>
 </body>
 </html>

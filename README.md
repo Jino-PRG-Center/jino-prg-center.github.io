@@ -7,10 +7,10 @@ This is the official home of Jino PRG Center, a program series for ministry.
 
 | 자리 | 하는 일 |
 |---|---|
-| `index.html` | 홈 첫 화면입니다. 지금은 준비 중 화면이고, 정식 홈은 01 개발실이 다시 만듭니다. |
+| `index.html` | 홈 첫 화면입니다. 프로그램을 목회 일의 갈래로 묶어 소개합니다. |
 | `feed/v1/jino.json` | **소식 파일**입니다. 모든 Jino 프로그램은 이 파일 하나를 하루 한 번 **읽기만** 합니다. 프로그램은 사용자 정보를 보내지 않습니다. |
 | `feed/v1/README.md` | 소식 파일의 칸 설명입니다. |
-| `assets/` | 로고와 제품 아이콘입니다(디자인 원본 최종판 1.3에서 가져옴). |
+| `assets/` | 로고, 제품 아이콘, 글꼴(Pretendard에서 필요한 글자만 남긴 사본, OFL), 화면 그림입니다. |
 
 ## 지키는 것
 
